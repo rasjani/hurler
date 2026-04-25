@@ -12,9 +12,11 @@ final class ShareViewModel: ObservableObject {
     }
 
     @Published private(set) var state: State = .loading
+    @Published private(set) var openErrorMessage: String?
 
     func process(extensionContext: NSExtensionContext?) async {
         state = .loading
+        openErrorMessage = nil
 
         do {
             let image = try await ShareImageLoader.loadImage(from: extensionContext)
@@ -31,5 +33,9 @@ final class ShareViewModel: ObservableObject {
         } catch {
             state = .failure(error.localizedDescription)
         }
+    }
+
+    func setOpenError(_ message: String?) {
+        openErrorMessage = message
     }
 }

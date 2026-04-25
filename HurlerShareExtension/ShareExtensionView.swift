@@ -47,6 +47,13 @@ struct ShareExtensionView: View {
                         .lineLimit(6)
                 }
                 .buttonStyle(.borderedProminent)
+
+                if let message = viewModel.openErrorMessage {
+                    Text(message)
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                        .multilineTextAlignment(.center)
+                }
             }
 
         case .empty:

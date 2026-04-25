@@ -1,3 +1,4 @@
+import SafariServices
 import SwiftUI
 import UIKit
 
@@ -11,7 +12,7 @@ final class ShareViewController: UIViewController {
         let rootView = ShareExtensionView(
             viewModel: viewModel,
             onOpen: { [weak self] url in
-                self?.extensionContext?.open(url)
+                self?.open(url)
             },
             onDone: { [weak self] in
                 self?.extensionContext?.completeRequest(returningItems: nil)
@@ -35,5 +36,11 @@ final class ShareViewController: UIViewController {
         Task {
             await viewModel.process(extensionContext: extensionContext)
         }
+    }
+
+    private func open(_ url: URL) {
+        viewModel.setOpenError(nil)
+        let safariViewController = SFSafariViewController(url: url)
+        present(safariViewController, animated: true)
     }
 }
