@@ -20,6 +20,109 @@ final class URLExtractorTests: XCTestCase {
         XCTAssertEqual(result?.url.host, "first.example")
     }
 
+    func testTextURLWithQueryArgumentsReturnsWholeURL() {
+        let result = URLExtractor.firstURL(
+            ocrText: ["Open https://example.com/search?q=foo&lang=fi"],
+            qrPayloads: []
+        )
+
+        XCTAssertEqual(result?.url.absoluteString, "https://example.com/search?q=foo&lang=fi")
+    }
+
+    func testWrappedURLSplitAfterDotReturnsWholeURL() {
+        let result = URLExtractor.firstURL(
+            ocrText: [
+                "Mutta linkkaa https://foo.",
+                "bar.fi"
+            ],
+            qrPayloads: []
+        )
+
+        XCTAssertEqual(result?.url.absoluteString, "https://foo.bar.fi")
+        XCTAssertEqual(result?.source, .ocr)
+    }
+
+    func testWrappedURLSplitAfterSlashReturnsWholeURL() {
+        let result = URLExtractor.firstURL(
+            ocrText: [
+                "Read https://example.com/",
+                "long/path"
+            ],
+            qrPayloads: []
+        )
+
+        XCTAssertEqual(result?.url.absoluteString, "https://example.com/long/path")
+    }
+
+    func testWrappedURLSplitInsidePathReturnsWholeURLWhenNextLineLooksLikePath() {
+        let result = URLExtractor.firstURL(
+            ocrText: [
+                "Read https://example.com/very",
+                "long/path"
+            ],
+            qrPayloads: []
+        )
+
+        XCTAssertEqual(result?.url.absoluteString, "https://example.com/verylong/path")
+    }
+
+    func testWrappedURLSplitBeforeQueryArgumentReturnsWholeURL() {
+        let result = URLExtractor.firstURL(
+            ocrText: [
+                "Open https://example.com/search?",
+                "q=foo&lang=fi"
+            ],
+            qrPayloads: []
+        )
+
+        XCTAssertEqual(result?.url.absoluteString, "https://example.com/search?q=foo&lang=fi")
+    }
+
+    func testWrappedURLSplitBetweenQueryArgumentsReturnsWholeURL() {
+        let result = URLExtractor.firstURL(
+            ocrText: [
+                "Open https://example.com/search?q=foo",
+                "&lang=fi"
+            ],
+            qrPayloads: []
+        )
+
+        XCTAssertEqual(result?.url.absoluteString, "https://example.com/search?q=foo&lang=fi")
+    }
+
+    func testWrappedInstagramURLAcrossThreeLinesReturnsWholeURL() {
+        let result = URLExtractor.firstURL(
+            ocrText: [
+                "https://www.instagram.com/reel/",
+                "DKxKMZdyuxg/?",
+                "igsh=MTExNzYzdTk2ZzQzcQ=="
+            ],
+            qrPayloads: []
+        )
+
+        XCTAssertEqual(
+            result?.url.absoluteString,
+            "https://www.instagram.com/reel/DKxKMZdyuxg/?igsh=MTExNzYzdTk2ZzQzcQ=="
+        )
+    }
+
+    func testWrappedInstagramURLDoesNotIncludeFollowingReplyLine() {
+        let result = URLExtractor.firstURL(
+            ocrText: [
+                "https://www.instagram.com/reel/",
+                "DKxKMZdyuxg/?",
+                "igsh=MTExNzYzdTk2ZzQzcQ==",
+                "Reply"
+            ],
+            qrPayloads: []
+        )
+
+        XCTAssertEqual(
+            result?.url.absoluteString,
+            "https://www.instagram.com/reel/DKxKMZdyuxg/?igsh=MTExNzYzdTk2ZzQzcQ=="
+        )
+    }
+
     func testTextWithNoURLReturnsNil() {
         let result = URLExtractor.firstURL(
             ocrText: ["There is no link in this text"],
