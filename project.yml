@@ -23,6 +23,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.rasjani.hurler
         PRODUCT_NAME: Hurler
         INFOPLIST_FILE: HurlerApp/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
 
   HurlerShareExtension:
     type: app-extension
@@ -30,6 +31,7 @@ targets:
     sources:
       - path: HurlerShareExtension
       - path: Shared
+      - path: HurlerApp/Assets.xcassets
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.rasjani.hurler.share-extension
@@ -37,6 +39,7 @@ targets:
         INFOPLIST_FILE: HurlerShareExtension/Info.plist
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
 
   HurlerTests:
     type: bundle.unit-test
