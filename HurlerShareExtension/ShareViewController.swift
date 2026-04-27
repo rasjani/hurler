@@ -14,6 +14,9 @@ final class ShareViewController: UIViewController {
             onOpen: { [weak self] url in
                 self?.open(url)
             },
+            onCopy: { url in
+                UIPasteboard.general.string = url.absoluteString
+            },
             onDone: { [weak self] in
                 self?.extensionContext?.completeRequest(returningItems: nil)
             }

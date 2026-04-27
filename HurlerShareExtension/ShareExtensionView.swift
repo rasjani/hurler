@@ -2,7 +2,10 @@ import SwiftUI
 
 struct ShareExtensionView: View {
     @ObservedObject var viewModel: ShareViewModel
+    @State private var didCopyURL = false
+
     let onOpen: (URL) -> Void
+    let onCopy: (URL) -> Void
     let onDone: () -> Void
 
     var body: some View {
@@ -48,6 +51,14 @@ struct ShareExtensionView: View {
                 }
                 .buttonStyle(.borderedProminent)
 
+                Button {
+                    onCopy(link.url)
+                    showCopiedFeedback()
+                } label: {
+                    Label(didCopyURL ? "Copied" : "Copy URL", systemImage: didCopyURL ? "checkmark" : "doc.on.doc")
+                }
+                .buttonStyle(.bordered)
+
                 if let message = viewModel.openErrorMessage {
                     Text(message)
                         .font(.footnote)
@@ -83,6 +94,15 @@ struct ShareExtensionView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
+        }
+    }
+
+    private func showCopiedFeedback() {
+        didCopyURL = true
+
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(1.5))
+            didCopyURL = false
         }
     }
 
