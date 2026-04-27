@@ -40,3 +40,21 @@ In Xcode, set a signing team for the `Hurler` and `HurlerShareExtension` targets
 2. Open Photos or Files and share an image containing a visible URL or QR code URL.
 3. Choose Hurler from the share sheet.
 4. Confirm the extension shows the first detected URL as a tappable link.
+
+## Invoke Tasks
+
+Install the Python task tooling with `uv`:
+
+```sh
+uv sync --dev
+```
+
+Available tasks:
+
+```sh
+uv run inv compile
+uv run inv start-simulator
+uv run inv install
+uv run inv run-tests
+uv run inv swiftlint
+```
