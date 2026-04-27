@@ -29,7 +29,9 @@ enum ShareImageLoader {
             .compactMap { $0 as? NSExtensionItem }
             .flatMap { $0.attachments ?? [] }
 
-        guard let provider = providers.first(where: { $0.hasItemConformingToTypeIdentifier(UTType.image.identifier) }) else {
+        guard let provider = providers.first(
+            where: { $0.hasItemConformingToTypeIdentifier(UTType.image.identifier) }
+        ) else {
             throw ShareImageLoaderError.noImageProvider
         }
 

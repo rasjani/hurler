@@ -149,9 +149,9 @@ struct ImageTextScanner {
             let xPositions = tileOrigins(length: size.width, tileLength: side, step: step)
             let yPositions = tileOrigins(length: size.height, tileLength: side, step: step)
 
-            for y in yPositions {
-                for x in xPositions {
-                    rects.append(CGRect(x: x, y: y, width: side, height: side))
+            for yOrigin in yPositions {
+                for xOrigin in xPositions {
+                    rects.append(CGRect(x: xOrigin, y: yOrigin, width: side, height: side))
                 }
             }
         }

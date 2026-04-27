@@ -12,7 +12,10 @@ struct ContentView: View {
                     .font(.title.bold())
                     .multilineTextAlignment(.center)
 
-                Text("Take a screenshot or choose a photo, open the iOS share sheet, and select Hurler. The share extension will scan the image for visible URLs and QR code URLs.")
+                Text(
+                    "Take a screenshot or choose a photo, open the iOS share sheet, and select Hurler. " +
+                    "The share extension will scan the image for visible URLs and QR code URLs."
+                )
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
